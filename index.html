@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UPSM Accelerator Calendar 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: navy header band with policy badge, calendar-page month tiles, programme pass cards, policy infographic (tiers + steps), year timeline. Single light look to match the UPSM website. */
+:root {
+  --navy: #071d61;
+  --blue: #1052b9;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --orange: #fa610e;
+  --orange-soft: #fff0e6;
+  --saffron: #ff9933;
+  --green: #138808;
+  --green-soft: #e8f5e6;
+  --purple: #6d3fd6;
+  --teal: #0f8f84;
+  --gold: #b67817;
+  --f-head: "IBM Plex Sans Condensed", "Nunito", system-ui, sans-serif;
+  --f-body: "Nunito", "IBM Plex Sans Condensed", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+a { color: var(--blue); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Header */
+.band { position: relative; background: radial-gradient(1200px 400px at 85% -10%, rgba(250,97,14,.25), transparent 60%), linear-gradient(120deg, var(--navy) 0%, #0b2f86 55%, var(--blue) 100%); color: #fff; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 40px); padding-bottom: 40px; overflow: hidden; }
+.band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--saffron) 33.3%, #ffffff 33.3% 66.6%, var(--green) 66.6%); }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+@media (max-width: 860px) { .band .wrap { grid-template-columns: 1fr; } }
+.eyebrow { font-family: var(--f-head); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #ffc59e; }
+h1 { font-family: var(--f-head); font-weight: 700; font-size: clamp(32px, 5vw, 52px); line-height: 1.02; margin: 8px 0 12px; text-wrap: balance; }
+.lead { margin: 0; max-width: 60ch; font-size: 17px; color: rgba(255,255,255,.88); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; align-items: center; }
+.btn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 12px 18px; font: 600 15px/1 var(--f-head); text-decoration: none; }
+.btn-orange { background: var(--orange); color: #fff; }
+.btn-orange:hover { background: #e0530a; }
+.btn-line { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.5); }
+.btn:focus-visible, .mtile:focus-visible, .bar:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+.preview { font-size: 13px; color: rgba(255,255,255,.7); width: 100%; }
+.badge { justify-self: end; width: min(320px, 100%); background: #fff; color: var(--ink); border-radius: 18px; padding: 18px 20px; box-shadow: 0 20px 40px rgba(0,0,0,.25); display: grid; gap: 6px; position: relative; }
+@media (max-width: 860px) { .badge { justify-self: start; } }
+.badge .k { font-family: var(--f-head); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.badge .big { font-family: var(--f-head); font-weight: 700; font-size: 54px; line-height: .95; color: var(--orange); }
+.badge .big small { font-size: 18px; color: var(--navy); font-weight: 600; margin-left: 6px; }
+.badge p { margin: 0; font-size: 14px; }
+.badge a { font-weight: 700; font-family: var(--f-head); }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 32px 64px; }
+h2 { font-family: var(--f-head); font-weight: 700; font-size: 28px; line-height: 1.1; margin: 0; color: var(--navy); text-wrap: balance; }
+.sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 20px; margin-bottom: 16px; }
+.sh p { margin: 0; color: var(--muted); max-width: 70ch; }
+
+/* Month tiles */
+.mtiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 900px) { .mtiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .mtiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mtile { appearance: none; cursor: pointer; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 0 10px; overflow: hidden; display: grid; gap: 6px; justify-items: center; position: relative; }
+.mtile .rings { width: 100%; height: 10px; background: var(--navy); position: relative; }
+.mtile .rings::before, .mtile .rings::after { content: ""; position: absolute; top: -4px; width: 6px; height: 12px; border-radius: 3px; background: #c9d3e6; }
+.mtile .rings::before { left: 28%; } .mtile .rings::after { right: 28%; }
+.mtile b { font-family: var(--f-head); font-size: 18px; color: var(--navy); }
+.mtile .dots { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; min-height: 8px; padding: 0 6px; }
+.mtile .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.mtile .n { font-size: 11.5px; color: var(--muted); }
+.mtile[aria-pressed="true"] { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange) inset; }
+.mtile[aria-pressed="true"] .rings { background: var(--orange); }
+.mtile.now::after { content: "Now"; position: absolute; top: 14px; right: 6px; font: 700 9.5px/1 var(--f-head); letter-spacing: .06em; text-transform: uppercase; color: var(--orange); }
+.key { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+/* Policy infographic */
+.policy { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.policy-head { background: linear-gradient(120deg, var(--orange), #ff8a3d); color: #fff; padding: 22px 24px; display: grid; gap: 6px; }
+.policy-head h2 { color: #fff; }
+.policy-head p { margin: 0; max-width: 72ch; color: rgba(255,255,255,.92); }
+.policy-body { padding: 22px 24px 24px; display: grid; gap: 24px; }
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .tiers { grid-template-columns: 1fr; } }
+.tier { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: grid; gap: 4px; position: relative; background: linear-gradient(180deg, #fff, #fbfcfe); }
+.tier .t { font-family: var(--f-head); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tier .p { font-family: var(--f-head); font-size: 46px; font-weight: 700; line-height: 1; color: var(--navy); }
+.tier .p small { font-size: 16px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.tier .c { font-family: var(--f-head); font-size: 18px; font-weight: 600; color: var(--orange); }
+.tier .w { font-size: 14px; }
+.tier:first-child { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange) inset; }
+.tier:first-child::before { content: "Highest"; position: absolute; top: 14px; right: 14px; font: 700 10.5px/1 var(--f-head); letter-spacing: .08em; text-transform: uppercase; background: var(--orange-soft); color: #b8460a; padding: 5px 8px; border-radius: 999px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+.cols h3 { font-family: var(--f-head); font-size: 18px; margin: 0 0 10px; color: var(--navy); }
+.elig { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.elig li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14.5px; }
+.elig li::before { content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: 13px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: s; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.steps li { counter-increment: s; background: var(--bg); border-radius: 14px; padding: 14px; display: grid; gap: 6px; align-content: start; position: relative; font-size: 14px; }
+.steps li::before { content: counter(s); font: 700 15px/1 var(--f-head); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; }
+.steps li b { font-family: var(--f-head); font-size: 15.5px; color: var(--navy); }
+.helpline { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 14px; padding: 14px 16px; font-size: 14.5px; }
+.helpline .contact { font-family: var(--f-head); color: var(--muted); }
+.src { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+/* Timeline */
+.tl-scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.tl { display: grid; grid-template-columns: minmax(190px, 1.5fr) repeat(12, minmax(48px, 1fr)); min-width: 820px; }
+.tl > div { border-bottom: 1px solid var(--line); min-height: 42px; display: flex; align-items: center; }
+.tl .hd { font: 600 11.5px/1 var(--f-head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); justify-content: center; background: #f8fafc; min-height: 36px; }
+.tl .hd.cur { color: var(--orange); }
+.tl .nm { padding: 6px 12px; font: 600 14px/1.2 var(--f-head); color: var(--navy); gap: 8px; }
+.tl .nm i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.tl .cell { position: relative; border-left: 1px dashed #edf1f7; }
+.tl .cell.cur { background: rgba(250,97,14,.06); }
+.tl .tba { grid-column: span 12; padding-left: 12px; font-size: 13px; font-style: italic; color: var(--muted); }
+.bar { position: absolute; inset: 11px 0; border: 0; padding: 0; cursor: pointer; background: var(--k, var(--blue)); opacity: .85; }
+.bar.s { border-radius: 6px 0 0 6px; margin-left: 4px; } .bar.e { border-radius: 0 6px 6px 0; margin-right: 4px; } .bar.s.e { border-radius: 6px; }
+.bar.cur { opacity: 1; box-shadow: 0 0 0 2px var(--orange); }
+.bar.roll { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k) 35%, #fff) 0 6px, #fff 6px 11px); opacity: 1; }
+.fine { margin: 0; font-size: 13px; color: var(--muted); max-width: 90ch; }
+
+/* Track tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px; width: fit-content; max-width: 100%; margin-bottom: -20px; }
+.tab { appearance: none; border: 0; cursor: pointer; background: transparent; color: var(--navy); border-radius: 10px; padding: 11px 16px; font: 600 15.5px/1 var(--f-head); display: inline-flex; align-items: center; gap: 8px; }
+.tab .ct { font-size: 12.5px; background: var(--bg); color: var(--muted); border-radius: 999px; padding: 3px 8px; }
+.tab[aria-selected="true"] { background: var(--navy); color: #fff; }
+.tab[aria-selected="true"] .ct { background: rgba(255,255,255,.18); color: #fff; }
+.tab[data-t="grant"][aria-selected="true"] { background: var(--green); }
+.tab:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+@media (max-width: 520px) { .tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } .tab { justify-content: center; text-align: center; padding: 10px 8px; font-size: 14.5px; line-height: 1.15; } }
+.gintro { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--green); border-radius: 16px; padding: 18px 20px; display: grid; gap: 12px; }
+.gintro h2 { color: var(--green); font-size: 24px; }
+.gintro p { margin: 0; max-width: 80ch; }
+.gcompare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .gcompare { grid-template-columns: 1fr; } }
+.gcompare div { background: var(--bg); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+.gcompare b { display: block; font-family: var(--f-head); font-size: 15.5px; color: var(--navy); margin-bottom: 2px; }
+.gcompare .g b { color: var(--green); }
+
+/* Why apply through UPSM: the two nudges */
+.why { display: grid; gap: 14px; }
+.why .sh { margin-bottom: 0; }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.why-card { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--orange); border-radius: 16px; padding: 18px 20px; display: grid; gap: 6px; align-content: start; }
+.why-card.help { border-top-color: var(--blue); }
+.why-k { font: 600 12px/1 var(--f-head); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.why-card b { font: 700 24px/1.15 var(--f-head); color: var(--navy); }
+.why-card p { margin: 0; }
+.why-card a { font: 700 15px/1.3 var(--f-head); }
+.why-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: w; }
+.why-steps li { counter-increment: w; display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 6px; font: 600 14px/1.2 var(--f-head); color: var(--navy); }
+.why-steps li::before { content: counter(w); flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">UP Startup Mission · Open to every startup, student and innovator</div>
+      <h1>Acceleration Programme Calendar 2027</h1>
+      <p class="lead">Check which acceleration programme fits you best, apply to the programme, and get the benefit of UP Startup Policy 2026 for acceleration programmes.</p>
+      <div class="cta">
+        <button class="btn btn-orange" id="openPop" type="button">See programmes open this month</button>
+        <a class="btn btn-line" href="#policy">Policy benefits for acceleration</a>
+        <span class="preview" id="preview"></span>
+      </div>
+    </div>
+    <aside class="badge" aria-label="UP Startup Policy 2026 benefit">
+      <span class="k">UP Startup Policy 2026</span>
+      <span class="big">75%<small>fee back</small></span>
+      <p>Startups at early-traction or scaling stage can claim back up to 75% of an acceleration programme’s fee, up to ₹3 lakh per programme.</p>
+      <a href="#policy">How to claim ›</a>
+    </aside>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="What to show">
+    <button class="tab" role="tab" type="button" id="tab-accel" data-t="accel" aria-controls="calendar">Acceleration programmes <span class="ct" id="ct-accel"></span></button>
+    <button class="tab" role="tab" type="button" id="tab-grant" data-t="grant" aria-controls="calendar">Grants <span class="ct" id="ct-grant"></span></button>
+  </div>
+
+  <section class="gintro" id="grants" aria-labelledby="gHead" hidden>
+    <h2 id="gHead">Grants for startups</h2>
+    <p>These are grant schemes, not acceleration programmes. They give money to build a proof of concept, a prototype, a pilot or a scale-up, through a government call, a challenge or a partner incubator. There is no cohort to join and no curriculum to follow. Most open in calls, so check the dates below and keep your proposal ready.</p>
+    <div class="gcompare">
+      <div><b>Acceleration programme</b>A fixed cohort of a few months with mentors, investor access and a demo day. Some give a grant as part of the programme.</div>
+      <div class="g"><b>Grant</b>Money for a defined project or milestone. No equity and no fee, so the policy’s fee reimbursement for acceleration programmes does not apply.</div>
+    </div>
+  </section>
+
+  <section class="why" id="why" aria-labelledby="whyHead" hidden>
+    <div class="sh">
+      <h2 id="whyHead">Apply through UPSM and get two kinds of support</h2>
+      <p>Press “Register and apply” on a programme card before you apply. It takes a minute.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card" id="whyPolicy">
+        <span class="why-k">1 · Policy incentive</span>
+        <b>Up to 75% of the fee back</b>
+        <p>UP Startup Policy 2026 pays back up to 75% of an acceleration programme’s fee, up to ₹3 lakh per programme, for eligible startups. It applies when the programme charges a fee.</p>
+        <a href="#policy">Check eligibility and how to claim ›</a>
+      </div>
+      <div class="why-card help">
+        <span class="why-k" id="whyHelpK">2 · Help to get selected</span>
+        <b>The UPSM team helps you prepare</b>
+        <p id="whyHelpP">Tick “I want help” when you register. The UPSM team helps you prepare your application and pitch, so you have a better chance of selection.</p>
+      </div>
+    </div>
+    <ol class="why-steps">
+      <li>Register on the programme card</li>
+      <li>Prepare with the UPSM team</li>
+      <li>Apply on the programme website</li>
+      <li id="whyStep4">Claim the fee back, if there is one</li>
+    </ol>
+  </section>
+
+  <section id="calendar" aria-labelledby="calHead">
+    <div class="sh">
+      <h2 id="calHead">Pick a month</h2>
+      <p id="calSub">Each dot is a programme expected to take applications that month, coloured by type.</p>
+    </div>
+    <div class="mtiles" id="mtiles" role="group" aria-label="Months of 2027"></div>
+    <div class="key" id="key"></div>
+  </section>
+
+  <section aria-labelledby="mHead">
+    <div class="sh">
+      <h2 id="mHead">Open in January 2027</h2>
+      <p id="mSub"></p>
+    </div>
+    <div class="ux-root"><div class="ux-cards" id="mCards"></div></div>
+  </section>
+
+  <section class="policy" id="policy" aria-labelledby="pHead">
+    <div class="policy-head">
+      <h2 id="pHead">Access the benefits of UP Startup Policy 2026 for acceleration programmes</h2>
+      <p>When your startup joins an acceleration programme, the policy reimburses part of the programme fee. UPSM helps you check eligibility, get approval and claim it.</p>
+    </div>
+    <div class="policy-body">
+      <div class="tiers" id="tiers"></div>
+      <div class="cols">
+        <div>
+          <h3>Who can claim</h3>
+          <ul class="elig">
+            <li>Startups incorporated in Uttar Pradesh</li>
+            <li>Registered on DPIIT and the StartinUP portal</li>
+            <li>At early-traction or scaling stage</li>
+            <li>Up to 2 programmes per startup during the policy period</li>
+          </ul>
+        </div>
+        <div>
+          <h3>How to claim</h3>
+          <ol class="steps">
+            <li><b>Choose</b>Pick the programme that fits your stage and sector from this calendar.</li>
+            <li><b>Get approval first</b>Take prior approval from the Policy Implementation Unit on the StartinUP portal before you enrol.</li>
+            <li><b>Join and finish</b>Enrol, pay the fee and complete the programme.</li>
+            <li><b>Claim</b>Submit the fee receipt and completion certificate to get the reimbursement.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="helpline">
+        <span>Many programmes here are free. The reimbursement applies to programmes that charge a fee, such as GSF Takeoff.</span>
+        <span class="contact">UPSM help desk: [email address] · [phone number] · [StartinUP portal link]</span>
+      </div>
+      <p class="src">Source: UP Startup Policy 2026, Section 7.1.2 (Accelerator programme support for startups). The tier list is kept by UP Startup Mission on the StartinUP portal; check current guidelines with UPSM before you enrol.</p>
+    </div>
+  </section>
+
+  <section id="rSec" aria-labelledby="rHead">
+    <div class="sh">
+      <h2 id="rHead">Open all year</h2>
+      <p id="rSub">These programmes take applications on a rolling basis.</p>
+    </div>
+    <div class="ux-root"><div class="ux-cards" id="rCards"></div></div>
+  </section>
+
+  <section id="tSec" aria-labelledby="tHead">
+    <div class="sh">
+      <h2 id="tHead">Dates not announced</h2>
+      <p>No current call. Check the programme website or ask UPSM.</p>
+    </div>
+    <div class="ux-root"><div class="ux-cards" id="tCards"></div></div>
+  </section>
+
+  <section aria-labelledby="yHead">
+    <div class="sh">
+      <h2 id="yHead">The year at a glance</h2>
+      <p id="ySub">Expected application windows, January to December 2027. Striped bars are open all year. Select a bar to see the programme.</p>
+    </div>
+    <div class="tl-scroll"><div class="tl" id="tl"></div></div>
+  </section>
+
+
+  <p class="fine">Dates marked “Expected” are estimates based on each programme’s 2026 cycle. Programmes announce their own dates, so always confirm on the programme website before you apply. UPSM does not run these programmes; each programme selects its own startups.</p>
+</main>
+
+<script data-autopop="always" data-register-url="">
+/*!
+ * UPSM Acceleration Programme Calendar 2027 — data, programme cards and pop-up.
+ * Add to any page of the UPSM website:
+ *   <script src="upsm-accelerator.js" data-calendar-url="https://YOUR-SITE/accelerator-calendar.html"><\/script>
+ * Options (attributes on the script tag):
+ *   data-calendar-url  link to the full calendar page (used by "See the full calendar" and the policy link)
+ *   data-autopop       "session" (default: once per browser session), "always" (every page load), "off"
+ *   data-register-url  where the "Register and apply" form sends the details (see the README).
+ *                      The form is on by default: each card's button opens it first, then the programme website.
+ *                      Until this URL is set, the form works but the details are not saved anywhere.
+ *   data-register      "off" switches the form off; each card's button then goes straight to the programme website.
+ * To update the calendar, edit PROGRAMMES below. Months are 1 (Jan) to 12 (Dec) of YEAR.
+ */
+(function () {
+  "use strict";
+  var YEAR = 2027;
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var SHORT = MONTHS.map(function (m) { return m.slice(0, 3); });
+
+  /* windows: [startMonth, endMonth] pairs (expected, based on each programme's 2026 cycle)
+     rolling: applications open all year · tba: no call or dates announced
+     money: "free" | "fee" | "equity" | "varies"
+     kind: "Accelerator" | "Grant" | "Investment" | "Incubation" | "Pre-incubation"
+     hero: [headline figure, what it is] shown large on the card */
+  var PROGRAMMES = [
+    { id: "parivartan", kind: "Grant", name: "Parivartan Startup Grants", org: "HDFC Bank, through partner incubators including IIM Lucknow EIC",
+      hero: ["₹20 Cr", "grant pool"], sector: "Social-impact startups at pilot to early scale-up: climate, agriculture, MSME, financial inclusion",
+      gains: ["Non-dilutive grants for pilots and early scale-up", "Mentoring and monitoring by the partner incubator", "A route inside UP through IIM Lucknow EIC"],
+      ask: "No equity · no fee · apply through a partner incubator", money: "free", duration: "Set by each incubator",
+      windows: [[1, 3]], when: "Expected January to March, through partner incubators",
+      link: "https://www.hdfcbank.com/personal/about-us/news-room/press-release/2024/hdfc-bank-parivartan-announces-startup-grants-for-30-incubators" },
+    { id: "nsrcel-lp", kind: "Pre-incubation", name: "NSRCEL Launchpad", org: "NSRCEL, IIM Bangalore",
+      hero: ["₹5 lakh", "grant for the top 2"], sector: "Any sector; idea to MVP; solo founders accepted",
+      gains: ["Structured online course and one-to-one mentoring", "Top 2 ventures get grants of up to ₹5 lakh", "A path into NSRCEL incubation"],
+      ask: "Free · no equity · 6–8 hours a week", money: "free", duration: "4 months online, then 4 months hybrid incubation",
+      windows: [[2, 4]], when: "Expected February to early April (the last intake closed on 5 April 2026)",
+      link: "https://nsrcel.org/launchpad" },
+    { id: "google", kind: "Accelerator", name: "Google for Startups Accelerator: India", org: "Google",
+      hero: ["3 months", "with Google mentors"], sector: "AI-first startups based in India, Seed to Series A, with traction",
+      gains: ["Mentoring from Google teams on AI, Cloud, product and growth", "Google Cloud credits and free Cloud TPU access", "Early access to Google AI products"],
+      ask: "Free · no equity · CEO and CTO attend every session", money: "free", duration: "3 months, hybrid (June to September)",
+      windows: [[3, 4]], when: "Expected late March to mid-April",
+      link: "https://startup.google.com/programs/accelerator/india/" },
+    { id: "play", kind: "Accelerator", name: "Google Play Accelerator: India", org: "Google",
+      hero: ["300+ hrs", "of Google mentoring"], sector: "AI-powered app and game startups with a live Play Store app, Seed to Series A",
+      gains: ["300+ hours of Google mentoring in the last cohort", "App quality, Play Store optimisation and security audits", "Gemini and Google Cloud integration support"],
+      ask: "No equity · no fee stated", money: "free", duration: "3 months (July to November)",
+      windows: [[5, 5]], when: "Expected May",
+      link: "https://blog.google/intl/en-in/company-news/empowering-indian-app-innovators-applications-open-for-google-play-accelerator-india/" },
+    { id: "techtonic", kind: "Grant", name: "Techtonic challenges", org: "Social Alpha (Tata Trusts)",
+      hero: ["₹60 lakh", "scale-up grant"], sector: "Science-led ventures at pilot or scale-up: agriculture, animal husbandry, rural livelihoods, clean energy",
+      gains: ["Pilot grants up to ₹50 lakh; scale-up grants up to ₹60 lakh", "Agriculture deployment funding up to ₹2 crore", "Real-world pilots with field partners"],
+      ask: "Non-dilutive grants · no fee", money: "free", duration: "About 12 months",
+      windows: [[5, 5], [7, 8], [10, 11]], when: "Expected themed calls in May, July to August, and October to November",
+      link: "https://www.socialalpha.org/techtonic/" },
+    { id: "birac-big", kind: "Grant", name: "Biotechnology Ignition Grant (BIG)", org: "BIRAC (Department of Biotechnology), through BIG Partners including SIIC, IIT Kanpur",
+      hero: ["₹50 lakh", "grant for 18 months"], sector: "Biotech, medtech, diagnostics and agri-biotech ideas that need a proof of concept",
+      gains: ["Grant-in-aid up to ₹50 lakh to build a proof of concept", "Mentoring and milestone reviews by a BIG Partner incubator", "A route inside UP through SIIC, IIT Kanpur, one of the 8 BIG Partners"],
+      ask: "Grant-in-aid, no equity · apply when a BIRAC call opens", money: "free", duration: "Up to 18 months",
+      windows: [[1, 2], [7, 8]], when: "Expected January to mid-February and July to mid-August. BIRAC plans calls on 1 January and 1 July, open about 45 days; the last call ran in November 2025, so dates can shift",
+      link: "https://birac.nic.in/big.php" },
+    { id: "rkvy-raftaar", kind: "Grant", name: "RKVY-RAFTAAR Agri-Startup Grants", org: "Ministry of Agriculture & Farmers Welfare, through agri-business incubators including IIT-BHU and ICAR-IVRI Bareilly",
+      hero: ["₹25 lakh", "seed grant"], sector: "Agriculture and allied-sector startups, from idea to seed stage",
+      gains: ["Up to ₹5 lakh at idea or pre-seed stage", "Up to ₹25 lakh at seed stage", "Two incubators in UP: IIT-BHU Varanasi and ICAR-IVRI Bareilly"],
+      ask: "Grant-in-aid · selected through an incubator’s cohort", money: "free", duration: "Set by each incubator’s cohort",
+      rolling: true, when: "Cohort calls run through the year at different incubators. ICAR-IVRI Bareilly’s 9th cohort is open until 16 January 2027",
+      link: "https://agristartup.gov.in/" },
+    { id: "nidhi-prayas", kind: "Grant", name: "NIDHI PRAYAS 2.0", org: "Department of Science & Technology, through PRAYAS Centres (incubators)",
+      hero: ["₹40 lakh", "prototype grant"], sector: "Physical-product and hardware ideas, from idea to prototype or MVP; individuals and startups up to 5 years old",
+      gains: ["Up to ₹20 lakh at a PRAYAS Centre, or up to ₹40 lakh at an Advance PRAYAS Centre", "Lab, fabrication and mentoring support from the host incubator", "Up to 20% of the grant can go to a sustenance allowance for full-time teams"],
+      ask: "Grant, no equity, no charges · not for pure software, app or service ideas", money: "free", duration: "15 months",
+      tba: true, when: "DST invited incubators to become PRAYAS 2.0 Centres in mid-2026; innovator calls will open through these centres",
+      link: "https://nidhi-prayas.org/innovators" },
+    { id: "anic", kind: "Grant", name: "Atal New India Challenge (ANIC)", org: "Atal Innovation Mission, NITI Aayog",
+      hero: ["₹1 Cr", "grant to commercialise"], sector: "Startups and MSMEs with a working prototype in AIM’s challenge areas, such as e-mobility, medical devices, agriculture and waste management",
+      gains: ["Grant up to ₹1 crore over 12 to 18 months", "Takes a working prototype to a market-ready product", "Support from AIM’s innovation network"],
+      ask: "Grant-in-aid · DPIIT-recognised startup or MSME · working prototype · over 51% Indian-held", money: "free", duration: "12 to 18 months",
+      tba: true, when: "No call open now. AIM announces ANIC calls with fixed challenge areas",
+      link: "https://aim.gov.in/atal-new-india-challenge-2.0.php" },
+    { id: "idex-disc", kind: "Grant", name: "iDEX Defence India Startup Challenge (DISC)", org: "Ministry of Defence, Defence Innovation Organisation",
+      hero: ["₹1.5 Cr", "grant per challenge"], sector: "Defence and dual-use technology that solves problem statements from the Army, Navy and Air Force",
+      gains: ["Grant up to ₹1.5 crore to build a prototype", "Work directly with the armed forces on a real problem", "Winners can move towards defence procurement"],
+      ask: "Grant · Indian startups and MSMEs, majority Indian-owned", money: "free", duration: "Milestone-based, set per challenge",
+      tba: true, when: "Next edition not announced. DISC 14 closed on 4 May 2026; check iDEX for new challenges",
+      link: "https://idex.gov.in/challenges" },
+    { id: "great", kind: "Grant", name: "GREAT Technical Textiles Startup Grant", org: "Ministry of Textiles, National Technical Textiles Mission",
+      hero: ["₹50 lakh", "grant for 18 months"], sector: "Technical-textile products such as medical, protective, agro and smart textiles; startups up to 5 years old",
+      gains: ["Grant-in-aid up to ₹50 lakh, paid in milestones", "Turns a technical-textile idea into a commercial product", "Individuals aged 21+ can apply and register a company before the grant"],
+      ask: "Grant-in-aid · startup puts in at least 10% of the grant · letter from an incubator needed", money: "free", duration: "Up to 18 months",
+      tba: true, when: "Call-based; no current call found. Watch the NTTM website for the next call",
+      link: "https://nttm.texmin.gov.in/" },
+    { id: "inspace-seed", kind: "Grant", name: "IN-SPACe Seed Fund Scheme", org: "IN-SPACe, Department of Space",
+      hero: ["₹1 Cr", "early-stage grant"], sector: "Space startups: satellites, launch, ground systems and space-data applications",
+      gains: ["Grant up to ₹1 crore to build a space product or service", "Themed calls, such as the 2026 call on AI for space", "Six startups were selected under the 2026 call"],
+      ask: "Grant · Indian space startups and small enterprises", money: "free", duration: "Set per call",
+      tba: true, when: "Calls are posted as Announcements of Opportunity on the IN-SPACe portal; the last one closed on 20 March 2026",
+      link: "https://www.inspace.gov.in/" },
+    { id: "upekkha", kind: "Accelerator", name: "Upekkha AI Accelerator", org: "Upekkha",
+      hero: ["100+", "mentors"], sector: "AI-first B2B software by Indian-origin founders selling globally; early revenue of about US$100k",
+      gains: ["AI go-to-market curriculum for selling globally", "One-to-one mentoring and cohort sessions", "Cloud and AI credits across AWS, GCP and Anthropic"],
+      ask: "2–4% equity plus a success fee · no cash invested", money: "equity", duration: "Cohort; length not published",
+      windows: [[7, 8]], when: "Expected July to early September",
+      link: "https://www.upekkha.io/apply" },
+    { id: "kotak", kind: "Accelerator", name: "Kotak BizLabs", org: "Kotak Mahindra Bank with T-Hub and partner incubators",
+      hero: ["₹30 lakh", "grant"], sector: "DPIIT-recognised startups with revenue: agritech, climate, deep tech, fintech, health tech, edtech",
+      gains: ["Grant of up to ₹30 lakh", "150+ mentoring hours, investor and corporate connects", "Market access and a demo day"],
+      ask: "Free · no equity · DPIIT recognition needed", money: "free", duration: "6–8 months",
+      windows: [[8, 10]], when: "Expected August to early October",
+      link: "https://www.t-hub.co/kotak-bizlabs-s3" },
+    { id: "ignite", kind: "Accelerator", name: "IGNITE Program", org: "SINE IIT Bombay with IDFC FIRST Bank",
+      hero: ["₹25 lakh", "grant"], sector: "DPIIT Pvt Ltd startups with a working product (TRL 6+): greentech, health tech, AI for social impact",
+      gains: ["One-time grant of up to ₹25 lakh, paid against milestones", "Incubation support from SINE IIT Bombay to scale", "Market and ecosystem links"],
+      ask: "Free to apply · no equity · non-repayable CSR grant", money: "free", duration: "6 months",
+      windows: [[9, 9]], when: "Expected September",
+      link: "https://www.sineiitb.org/programs" },
+    { id: "surge", kind: "Accelerator", name: "Surge", org: "Peak XV Partners",
+      hero: ["US$0.5–5M", "seed investment"], sector: "Any sector; startups up to seed stage",
+      gains: ["Seed investment of US$0.5–5 million from Peak XV", "Dedicated investment advisor and specialist office hours", "8-week programme ending with an immersion in San Francisco"],
+      ask: "Equity investment (stake not published) · no fee", money: "equity", duration: "8 weeks; cohorts usually start in September",
+      rolling: true, when: "Applications open year-round", link: "https://surge.peakxv.com" },
+    { id: "gsf", kind: "Accelerator", name: "GSF Takeoff", org: "GSF India",
+      hero: ["₹3–5 Cr", "term sheet for the top 10"], sector: "Consumer startups before product-market fit: D2C, quick commerce, consumer AI, marketplaces",
+      gains: ["Twice-weekly sessions with operator-founders and VCs (Peak XV, Info Edge Ventures, Stellaris)", "Online demo day to 150+ investors", "Top 10 may get a GSF term sheet of ₹3–5 crore"],
+      ask: "No equity · ₹25,000 fee for up to 3 co-founders", money: "fee", duration: "8 weeks, online",
+      rolling: true, when: "Rolling selection; check the website for the current cohort", link: "https://www.gsfindia.com/founders-academy" },
+    { id: "ia", kind: "Accelerator", name: "India Accelerator", org: "India Accelerator with Finvolve",
+      hero: ["~US$1M", "average investment"], sector: "Defence and aerospace, deep tech and AI, energy, health, consumer",
+      gains: ["Investment of about US$1 million on average", "Mentors and an angel and investor network", "Hubs in many cities and support for global expansion"],
+      ask: "Single-digit equity stake; confirm current terms", money: "equity", duration: "Cohort and rolling programmes",
+      rolling: true, when: "Rolling applications", link: "https://indiaaccelerator.co" },
+    { id: "nsrcel-wsp", kind: "Incubation", name: "NSRCEL Women Startup Program", org: "NSRCEL, IIM Bangalore (with Kotak BizLabs)",
+      hero: ["₹10 lakh", "grant per venture"], sector: "Women founders, any sector; idea to early revenue",
+      gains: ["₹10 lakh grant per selected venture at incubation", "Pro bono legal and company-secretarial advice", "IIM Bangalore mentors; mostly online, so district founders can join"],
+      ask: "Largely free · no equity", money: "free", duration: "About 11 months: online foundation and pre-incubation, then hybrid incubation",
+      rolling: true, when: "Entrepreneurship Base Program open; incubation intake to be announced", link: "https://nsrcel.org/women-startup-program" },
+    { id: "atoms", kind: "Investment", name: "Accel Atoms", org: "Accel (AI cohort with Google’s AI Futures Fund)",
+      hero: ["US$2M", "AI cohort investment"], sector: "Indian and Indian-origin founders, pre-product or pre-revenue, raised under US$2 million",
+      gains: ["AI cohort: up to US$2 million (Accel and Google up to US$1 million each)", "About US$350k in Google compute credits (AI cohort)", "Monthly office hours and one-to-one mentoring"],
+      ask: "Equity or a convertible note · no fee", money: "equity", duration: "About 3 months",
+      rolling: true, when: "Rolling applications (“Apply Early”); the 2026 AI cohort closed on 26 January 2026", link: "https://atoms.accel.com" },
+    { id: "antler", kind: "Investment", name: "Antler India", org: "Antler (Bengaluru)",
+      hero: ["₹4 Cr", "investment"], sector: "AI-first and deep tech; pre-product teams and founders still forming a team",
+      gains: ["About ₹4 crore investment, decided in about 3 weeks", "₹2 lakh one-time grant for expenses", "2-week residency in Bengaluru and about US$1 million in AI perks"],
+      ask: "11% equity for the standard deal · no fee", money: "equity", duration: "2-week residency",
+      rolling: true, when: "Rolling intake", link: "https://www.antler.co/location/india" },
+    { id: "100x", kind: "Investment", name: "100X.VC", org: "100X.VC (Mumbai)",
+      hero: ["₹1.25 Cr", "first cheque"], sector: "Early-stage startups in any sector; Pvt Ltd or LLP",
+      gains: ["₹1.25 crore first cheque", "Unlimited mentoring from the 100X network", "Investor connects for follow-on rounds"],
+      ask: "iSAFE note for 15% of future equity", money: "equity", duration: "Cohorts (“Classes”); the latest found was January 2025",
+      rolling: true, when: "Pitches accepted on the website; no intake dates published", link: "https://www.100x.vc/apply" },
+    { id: "iima", kind: "Accelerator", name: "IIMA Ventures", org: "IIM Ahmedabad",
+      hero: ["US$50k+", "per startup"], sector: "Deep tech, digitalisation and climate tech; early stage",
+      gains: ["Bharat Inclusion Initiative: US$50k+ per startup in tranches", "Cloud credits and market access", "Incubation support from ₹5 lakh grants to ₹50 lakh debt or equity"],
+      ask: "3–5% mentoring equity (Bharat Inclusion); incubation may take equity", money: "equity", duration: "3–12 months (usually 6)",
+      rolling: true, when: "Bharat Inclusion Initiative evaluated on a rolling basis", link: "https://www.iimaventures.com/bharat-inclusion-initiative/" },
+    { id: "thub", kind: "Accelerator", name: "T-Hub programmes", org: "T-Hub, Hyderabad",
+      hero: ["3,300+", "startups in its network"], sector: "Startups across stages; corporate and sector challenges",
+      gains: ["Corporate pilots and innovation challenges", "Investor and mentor network (300+ mentors)", "Global-expansion track with Business Finland"],
+      ask: "Varies by programme; some give grants or prizes", money: "varies", duration: "Programme-specific",
+      rolling: true, when: "Programme-specific calls through the year", link: "https://t-hub.co" },
+    { id: "siic", kind: "Incubation", name: "SIIC, IIT Kanpur", org: "Startup Incubation and Innovation Centre, IIT Kanpur (in Uttar Pradesh)",
+      hero: ["In UP", "IIT Kanpur labs"], sector: "Tech and deep tech: AI/ML, agritech, cleantech, defence, energy storage, IoT, medtech and biotech",
+      gains: ["Incubation and accelerator programmes inside Uttar Pradesh", "Access to IIT Kanpur labs and faculty", "Funding support; outreach centre in Noida, Sector 62"],
+      ask: "Varies by programme", money: "varies", duration: "Programme-specific",
+      rolling: true, when: "Online incubation application portal open", link: "https://siicincubator.com" },
+    { id: "iimcip", kind: "Incubation", name: "IIM Calcutta Innovation Park", org: "IIM Calcutta (Kolkata)",
+      hero: ["₹25 lakh", "partner grants"], sector: "Impact-first, all sectors; strongest in East and North-East India",
+      gains: ["Incubation with seed capital, mentoring and workspace", "Partner grants such as IDFC FIRST IGNITE (up to ₹25 lakh)", "2,000+ startups supported since 2014"],
+      ask: "Grant programmes take no equity; incubation terms not published", money: "varies", duration: "Programme-specific",
+      rolling: true, when: "Incubation applications open; no deadline", link: "https://www.iimcip.org" },
+    { id: "villgro", kind: "Incubation", name: "Villgro", org: "Villgro Innovations Foundation (Chennai)",
+      hero: ["300+", "startups incubated"], sector: "Social enterprises in agriculture, health, climate and livelihoods; from pilot stage",
+      gains: ["Seed funding as equity, debt or grant", "Subsidised mentoring and technical help", "Market links through FPOs, NGOs and SHGs"],
+      ask: "Depends on the instrument; no fixed equity % published", money: "varies", duration: "About 12 months",
+      rolling: true, when: "Incubation applications open (“Apply for Incubation”)", link: "https://villgro.org/incubation/" },
+    { id: "isb", kind: "Accelerator", name: "ISB DLabs accelerators", org: "Indian School of Business (with I-Venture @ ISB)",
+      hero: ["50 days–3 mo", "sector accelerators"], sector: "Fintech for the informal economy, MVP-stage startups from tier 1–3 cities, edtech, agri and food",
+      gains: ["Mentoring, product and pitch clinics, and demo days", "Regulatory support for fintech startups", "Liftoff Propel (with Wadhwani Foundation) runs online"],
+      ask: "Equity-free (per programme pages)", money: "free", duration: "50 days to 3 months",
+      tba: true, when: "No current call; dates not announced", link: "https://www.isbdlabs.org/programs" },
+    { id: "c3ihub", kind: "Incubation", name: "C3iHub, IIT Kanpur", org: "IIT Kanpur (in Uttar Pradesh)",
+      hero: ["Cyber", "security focus"], sector: "Cyber security and cyber-physical systems",
+      gains: ["Incubation in cyber security and cyber-physical systems", "Security services and training"],
+      ask: "Not stated on the website", money: "varies", duration: "Not stated",
+      tba: true, when: "Enquiry form only; no call announced", link: "https://c3ihub.org" }
+  ];
+
+  /* UP Startup Policy 2026, Section 7.1.2, item 7: Accelerator programme support for startups */
+  var POLICY = {
+    headline: "Get up to 75% of the programme fee back, up to ₹3 lakh",
+    tiers: [
+      { pct: "75%", cap: "up to ₹3 lakh", who: "National or international recognised accelerators" },
+      { pct: "50%", cap: "up to ₹2 lakh", who: "State-recognised accelerators" },
+      { pct: "50%", cap: "up to ₹1 lakh", who: "Empanelled programmes" }
+    ]
+  };
+
+  /* ---------- helpers ---------- */
+  function openIn(p, m) { return !p.rolling && !p.tba && (p.windows || []).some(function (w) { return m >= w[0] && m <= w[1]; }); }
+  function opensIn(p, m) { return !p.rolling && !p.tba && (p.windows || []).some(function (w) { return w[0] === m; }); }
+  function windowFor(p, m) { return (p.windows || []).filter(function (w) { return m >= w[0] && m <= w[1]; })[0] || null; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function kindClass(k) { return "ux-k-" + String(k || "Accelerator").toLowerCase().replace(/[^a-z]+/g, ""); }
+  var ICONS = {
+    accelerator: '<path d="M4 15l5-1 6-6c1.7-1.7 4-2 5-2 0 1-.3 3.3-2 5l-6 6-1 5-3-3-1-1-3-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="15" cy="9" r="1.6" fill="currentColor"/>',
+    grant: '<rect x="3" y="9" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 13h18M12 9v11M12 9c-2-4-6-3-5 0M12 9c2-4 6-3 5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    investment: '<path d="M3 17l5-5 4 4 8-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    incubation: '<path d="M12 21c5 0 7-3.5 7-7.5S15.5 3 12 3 5 9.5 5 13.5 7 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M9 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    preincubation: '<path d="M12 21v-8M12 13c0-4-3-6-7-6 0 4 3 6 7 6zM12 13c0-3 2.5-5 6-5 0 3-2.5 5-6 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+  };
+  function icon(k) { return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' + (ICONS[String(k || "Accelerator").toLowerCase().replace(/[^a-z]+/g, "")] || ICONS.accelerator) + '</svg>'; }
+  var CHECK = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function moneyTag(p) {
+    if (p.money === "equity") return '<span class="ux-tag ux-t-equity">Takes equity</span>';
+    if (p.money === "fee") return '<span class="ux-tag ux-t-free">No equity</span><span class="ux-tag ux-t-fee">Has a fee · reimbursable</span>';
+    if (p.money === "varies") return '<span class="ux-tag ux-t-vary">Terms vary</span>';
+    return '<span class="ux-tag ux-t-free">Equity-free</span>';
+  }
+  function stub(p, m) {
+    if (p.rolling) return '<div class="ux-stub"><span>Open</span><b>All year</b></div>';
+    if (p.tba) return '<div class="ux-stub ux-stub-tba"><span>Dates</span><b>TBA</b></div>';
+    var w = m ? windowFor(p, m) : null;
+    if (w && w[0] === m) return '<div class="ux-stub ux-stub-hot"><span>Opens</span><b>' + SHORT[m - 1] + '</b></div>';
+    if (w) return '<div class="ux-stub ux-stub-hot"><span>Closes</span><b>' + SHORT[w[1] - 1] + '</b></div>';
+    var first = (p.windows || [])[0];
+    return '<div class="ux-stub"><span>Opens</span><b>' + (first ? SHORT[first[0] - 1] : "TBA") + '</b></div>';
+  }
+  /* the two reasons to apply through UPSM, shown only where they are true */
+  function feeBack(p) { return isGrant(p) ? "" : p.money === "fee" ? "yes" : p.money === "varies" ? "maybe" : ""; }
+  function nudge(p) {
+    if (!regOn()) return "";
+    var f = feeBack(p);
+    return '<div class="ux-nudge"><b>Apply through UPSM</b>' +
+      '<span>' + CHECK + 'Help from the UPSM team to prepare and get selected</span>' +
+      (f ? '<span>' + CHECK + (f === "yes" ? "Up to 75% of the fee back under the policy" : "Up to 75% of the fee back if a fee applies") + '</span>' : "") +
+    '</div>';
+  }
+  function card(p, m) {
+    return '<article class="ux-card ' + kindClass(p.kind) + '">' +
+      '<div class="ux-top"><div class="ux-kind">' + icon(p.kind) + '<span>' + esc(p.kind || "Accelerator") + '</span></div>' + stub(p, m) + '</div>' +
+      '<div class="ux-body">' +
+        '<div class="ux-hero"><b>' + esc(p.hero[0]) + '</b><span>' + esc(p.hero[1]) + '</span></div>' +
+        '<h3 class="ux-name">' + esc(p.name) + '</h3><div class="ux-org">' + esc(p.org) + '</div>' +
+        '<div class="ux-tags">' + moneyTag(p) + '</div>' +
+        '<p class="ux-for"><b>For</b> ' + esc(p.sector) + '</p>' +
+        '<ul class="ux-gains">' + p.gains.map(function (g) { return '<li>' + CHECK + '<span>' + esc(g) + '</span></li>'; }).join("") + '</ul>' +
+        '<div class="ux-meta">' +
+          '<div><span>They ask</span>' + esc(p.ask) + '</div>' +
+          '<div><span>Applications ' + (p.rolling || p.tba ? "" : YEAR) + '</span>' + esc(p.when) + '</div>' +
+          '<div><span>Length</span>' + esc(p.duration) + '</div>' +
+        '</div>' +
+        nudge(p) +
+        (regOn()
+          ? '<button class="ux-apply" type="button" data-pid="' + esc(p.id) + '" aria-haspopup="dialog">Register and apply <span aria-hidden="true">›</span></button>'
+          : '<a class="ux-apply" href="' + esc(p.link) + '" target="_blank" rel="noopener">Visit programme website <span aria-hidden="true">↗</span></a>') +
+      '</div>' +
+    '</article>';
+  }
+
+  /* ---------- styles (scoped with ux- so they never touch the host website) ---------- */
+  var CSS = [
+    ".ux-root{--ux-navy:#071d61;--ux-blue:#1052b9;--ux-ink:#1e293b;--ux-muted:#64748b;--ux-line:#e2e8f0;--ux-bg:#f5f7fb;--ux-card:#ffffff;--ux-orange:#fa610e;--ux-orange-soft:#fff0e6;--ux-green:#138808;--ux-green-soft:#e8f5e6;--ux-purple:#6d3fd6;--ux-purple-soft:#f1ebfd;--ux-teal:#0f8f84;--ux-gold:#b67817;font-family:'IBM Plex Sans Condensed','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ux-ink);line-height:1.45;font-size:15px;color-scheme:light}",
+    ".ux-root *,.ux-root *::before,.ux-root *::after{box-sizing:border-box}",
+    ".ux-root h2,.ux-root h3,.ux-root p,.ux-root ul{margin:0;padding:0}",
+    ".ux-root [hidden]{display:none!important}",
+    ".ux-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}",
+    ".ux-card{--ux-k:var(--ux-blue);background:var(--ux-card);border:1px solid var(--ux-line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(7,29,97,.06),0 8px 24px rgba(7,29,97,.06);min-width:0}",
+    ".ux-k-grant{--ux-k:var(--ux-green)}.ux-k-investment{--ux-k:var(--ux-purple)}.ux-k-incubation{--ux-k:var(--ux-teal)}.ux-k-preincubation{--ux-k:var(--ux-gold)}",
+    ".ux-top{position:relative;display:flex;justify-content:space-between;align-items:stretch;background:linear-gradient(120deg,var(--ux-k),color-mix(in srgb,var(--ux-k) 70%,#000));color:#fff;min-height:58px}",
+    ".ux-kind{display:flex;align-items:center;gap:8px;padding:12px 16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px}",
+    ".ux-stub{position:relative;display:grid;align-content:center;justify-items:center;min-width:84px;padding:6px 12px;background:rgba(255,255,255,.14);border-left:2px dashed rgba(255,255,255,.55)}",
+    ".ux-stub::before,.ux-stub::after{content:'';position:absolute;left:-8px;width:14px;height:14px;border-radius:50%;background:var(--ux-card)}",
+    ".ux-stub::before{top:-7px}.ux-stub::after{bottom:-7px}",
+    ".ux-stub span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}",
+    ".ux-stub b{font-size:20px;line-height:1.05;font-weight:700;letter-spacing:.02em}",
+    ".ux-stub-hot{background:var(--ux-orange)}",
+    ".ux-stub-tba{background:rgba(0,0,0,.18)}",
+    ".ux-body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}",
+    ".ux-hero{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--ux-line)}",
+    ".ux-hero b{font-size:30px;line-height:1;font-weight:700;color:var(--ux-k);letter-spacing:-.01em;font-variant-numeric:tabular-nums}",
+    ".ux-hero span{color:var(--ux-muted);font-size:14px}",
+    ".ux-name{font-size:20px!important;line-height:1.15!important;font-weight:700!important;color:var(--ux-navy)!important;margin:0!important}",
+    ".ux-org{color:var(--ux-muted);font-size:13.5px;margin-top:-6px}",
+    ".ux-tags{display:flex;flex-wrap:wrap;gap:6px}",
+    ".ux-tag{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;letter-spacing:.02em}",
+    ".ux-t-free{background:var(--ux-green-soft);color:var(--ux-green)}",
+    ".ux-t-equity{background:var(--ux-purple-soft);color:var(--ux-purple)}",
+    ".ux-t-fee{background:var(--ux-orange-soft);color:#b8460a}",
+    ".ux-t-vary{background:#eef1f6;color:var(--ux-muted)}",
+    ".ux-for{font-size:14px}.ux-for b{color:var(--ux-navy);margin-right:4px}",
+    ".ux-gains{list-style:none!important;display:grid;gap:6px}",
+    ".ux-gains li{display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:14px;align-items:start}",
+    ".ux-gains li svg{color:var(--ux-k);margin-top:3px}",
+    ".ux-meta{display:grid;gap:8px;background:var(--ux-bg);border-radius:12px;padding:10px 12px;font-size:13.5px}",
+    ".ux-meta span{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ux-muted)}",
+    ".ux-apply{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;gap:6px;background:var(--ux-orange);color:#fff!important;text-decoration:none!important;font-weight:600;border-radius:10px;padding:11px 14px;font-size:15px}",
+    ".ux-apply:hover{background:#e0530a}",
+    "button.ux-apply{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:15px}",
+    ".ux-body>button.ux-apply{width:100%}",
+    ".ux-apply:focus-visible,.ux-btn:focus-visible,.ux-x:focus-visible{outline:3px solid var(--ux-blue);outline-offset:2px}",
+    /* pop-up */
+    ".ux-pop{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:start center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(7,29,97,.55)}",
+    ".ux-box{background:var(--ux-bg);border-radius:20px;width:min(1000px,100%);margin-block:3vh;box-shadow:0 24px 60px rgba(7,29,97,.35);overflow:hidden}",
+    ".ux-head{background:linear-gradient(120deg,var(--ux-navy),var(--ux-blue));color:#fff;padding:18px 22px 16px;display:grid;gap:12px;position:relative}",
+    ".ux-head::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#ff9933 33%,#ffffff 33% 66%,var(--ux-green) 66%)}",
+    ".ux-headrow{display:flex;justify-content:space-between;gap:12px;align-items:start}",
+    ".ux-eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#ffc59e;font-weight:600}",
+    ".ux-title{font-size:28px!important;line-height:1.1!important;font-weight:700!important;color:#fff!important;margin:2px 0 0!important}",
+    ".ux-x{appearance:none;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;width:40px;height:40px;border-radius:999px;font-size:22px;line-height:1;cursor:pointer;flex:none}",
+    ".ux-nav{display:flex;flex-wrap:wrap;gap:8px}",
+    ".ux-btn{appearance:none;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;line-height:1;font-family:inherit;cursor:pointer}",
+    ".ux-btn:disabled{opacity:.35;cursor:default}",
+    ".ux-policy{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--ux-orange-soft);border-bottom:1px solid #ffd9c2;padding:12px 22px;font-size:14.5px}",
+    ".ux-policy b{color:#b8460a}",
+    ".ux-policy a{color:var(--ux-navy);font-weight:600}",
+    ".ux-inner{padding:18px 22px;display:grid;gap:14px}",
+    ".ux-group{font-size:14px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;color:var(--ux-navy)!important;margin:4px 0 0!important;display:flex;align-items:center;gap:10px}",
+    ".ux-group::after{content:'';flex:1;height:1px;background:var(--ux-line)}",
+    ".ux-group-grant{color:var(--ux-green)!important}",
+    ".ux-gnote{margin:-6px 0 0!important;font-size:13.5px;color:var(--ux-muted)}",
+    ".ux-gnote a{color:var(--ux-green);font-weight:600}",
+    ".ux-foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:0 22px 20px;font-size:14px;color:var(--ux-muted)}",
+    ".ux-foot a{color:var(--ux-blue);font-weight:600}",
+    ".ux-foot label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}",
+    ".ux-close{appearance:none;border:0;background:var(--ux-navy);color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;font-family:inherit;font-size:14px;cursor:pointer}",
+    ".ux-nudge{margin-top:auto;display:grid;gap:4px;background:var(--ux-orange-soft);border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.35}",
+    ".ux-nudge b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b8460a}",
+    ".ux-nudge span{display:grid;grid-template-columns:18px 1fr;gap:4px;align-items:start}",
+    ".ux-nudge svg{color:var(--ux-green);margin-top:2px}",
+    ".ux-nudge+.ux-apply{margin-top:0}",
+    ".ux-helpbar{background:#e8effc;border-bottom:1px solid #cfdcf5;padding:10px 22px;font-size:14.5px}",
+    ".ux-helpbar b{color:var(--ux-navy)}",
+    /* register-before-you-apply form */
+    ".ux-reg{position:fixed;inset:0;z-index:2147483001;display:grid;place-items:start center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(7,29,97,.62)}",
+    ".ux-rbox{background:#fff;border-radius:20px;width:min(580px,100%);margin-block:3vh;box-shadow:0 24px 60px rgba(7,29,97,.4);overflow:hidden}",
+    ".ux-rtitle{font-size:24px!important}",
+    ".ux-rform,.ux-rdone{padding:18px 22px 22px;display:grid;gap:12px}",
+    ".ux-rintro{font-size:14.5px;color:var(--ux-muted)}",
+    ".ux-rintro b{color:var(--ux-navy)}",
+    ".ux-root .ux-rben{list-style:none!important;display:grid;gap:8px;background:var(--ux-bg);border-radius:12px;padding:12px 14px}",
+    ".ux-rben li{display:grid;grid-template-columns:20px 1fr;gap:6px;font-size:14px;align-items:start}",
+    ".ux-rben svg{color:var(--ux-green);margin-top:3px}",
+    ".ux-rben b{color:var(--ux-navy)}",
+    ".ux-c.ux-hl{background:#e8effc;border:1px solid #cfdcf5;border-radius:10px;padding:10px 12px;font-weight:600;color:var(--ux-navy)}",
+    ".ux-f{display:grid;gap:5px;font-weight:600;font-size:13.5px;color:var(--ux-navy);min-width:0}",
+    ".ux-f input,.ux-f select{width:100%;min-width:0;font:400 15px/1.3 'Nunito','IBM Plex Sans Condensed',system-ui,sans-serif;color:var(--ux-ink);background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin:0}",
+    ".ux-f input:focus,.ux-f select:focus{outline:2px solid var(--ux-blue);outline-offset:0;border-color:var(--ux-blue)}",
+    ".ux-opt{font-weight:400;color:var(--ux-muted)}",
+    ".ux-r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}",
+    "@media (max-width:520px){.ux-r2{grid-template-columns:1fr}}",
+    ".ux-c{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;font-size:13.5px;cursor:pointer}",
+    ".ux-c input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--ux-orange)}",
+    ".ux-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}",
+    ".ux-ract{display:flex;flex-wrap:wrap-reverse;gap:10px;justify-content:flex-end;align-items:center;padding-top:4px}",
+    ".ux-ract .ux-apply{margin-top:0;border:0;cursor:pointer;font-family:inherit}",
+    ".ux-ghost{appearance:none;border:1px solid var(--ux-line);background:#fff;color:var(--ux-navy);border-radius:10px;padding:11px 16px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}",
+    ".ux-ghost:focus-visible{outline:3px solid var(--ux-blue);outline-offset:2px}",
+    ".ux-rdone{justify-items:start}",
+    ".ux-tick{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ux-green-soft);color:var(--ux-green)}",
+    ".ux-tick.ux-warn{background:var(--ux-orange-soft);color:#b8460a}",
+    ".ux-rdone h3{font-size:22px!important;font-weight:700!important;color:var(--ux-navy)!important;outline:none}",
+    ".ux-rdone p{font-size:14.5px}",
+    ".ux-dnote{background:var(--ux-bg);border-radius:12px;padding:10px 12px;color:var(--ux-muted);font-size:13.5px!important}",
+    "@media (prefers-reduced-motion:no-preference){.ux-box,.ux-rbox{animation:uxrise .3s ease-out}@keyframes uxrise{from{transform:translateY(16px);opacity:.6}to{transform:none;opacity:1}}}"
+  ].join("\n");
+  function injectCSS() {
+    if (document.getElementById("ux-style")) return;
+    var s = document.createElement("style"); s.id = "ux-style"; s.textContent = CSS; document.head.appendChild(s);
+  }
+
+  /* ---------- month logic ---------- */
+  var script = document.currentScript;
+  var cfg = {
+    calendarUrl: (script && script.getAttribute("data-calendar-url")) || "",
+    autopop: (script && script.getAttribute("data-autopop")) || "session",
+    registerUrl: ((script && script.getAttribute("data-register-url")) || "").trim(),
+    register: ((script && script.getAttribute("data-register")) || "on").trim().toLowerCase()
+  };
+  var now = new Date();
+  var isPreview = now.getFullYear() < YEAR;
+  var currentMonth = now.getFullYear() === YEAR ? now.getMonth() + 1 : (isPreview ? 1 : 12);
+  /* Grants (kind "Grant") are standalone grant schemes, shown apart from acceleration programmes */
+  function isGrant(p) { return p.kind === "Grant"; }
+  function inTrack(p, track) { return !track || (track === "grant" ? isGrant(p) : !isGrant(p)); }
+  function monthList(m, track) {
+    return PROGRAMMES.filter(function (p) { return openIn(p, m) && inTrack(p, track); })
+      .sort(function (a, b) { return (opensIn(b, m) ? 1 : 0) - (opensIn(a, m) ? 1 : 0); });
+  }
+  function link(hash) { return (cfg.calendarUrl || "") + hash; }
+
+  /* ---------- pop-up ---------- */
+  var pop = null, popMonth = null, lastFocus = null;
+  var api = { onMonthChange: null, submit: null };
+  function buildPop() {
+    if (pop) return;
+    injectCSS();
+    pop = document.createElement("div");
+    pop.className = "ux-root ux-pop"; pop.hidden = true;
+    pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-labelledby", "ux-title");
+    pop.innerHTML =
+      '<div class="ux-box">' +
+        '<div class="ux-head"><div class="ux-headrow"><div><div class="ux-eyebrow" id="ux-eyebrow">UP Startup Mission · Acceleration programmes ' + YEAR + '</div>' +
+          '<h2 class="ux-title" id="ux-title">Open this month</h2></div>' +
+          '<button class="ux-x" id="ux-x" type="button" aria-label="Close">×</button></div>' +
+          '<div class="ux-nav" id="ux-nav"><button class="ux-btn" id="ux-prev" type="button">‹ Previous</button><button class="ux-btn" id="ux-next" type="button">Next ›</button></div>' +
+        '</div>' +
+        '<div class="ux-policy" id="ux-policy"><span><b>UP Startup Policy 2026:</b> ' + POLICY.headline + ' when your startup joins an acceleration programme.</span>' +
+          '<a href="' + link("#policy") + '" id="ux-policy-link">How to claim the benefit ›</a></div>' +
+        '<div class="ux-helpbar" id="ux-helpbar"><b>Help to get selected:</b> register through UPSM on any card, and the UPSM team helps you prepare your application.</div>' +
+        '<div class="ux-inner"><p id="ux-sub" style="color:var(--ux-muted);font-size:14.5px"></p><div id="ux-cards" style="display:grid;gap:14px"></div></div>' +
+        '<div class="ux-foot"><a href="' + link("#calendar") + '" id="ux-full">See the full ' + YEAR + ' calendar ›</a>' +
+          '<label for="ux-mute" id="ux-mutewrap"><input type="checkbox" id="ux-mute"> Don’t show again this month</label>' +
+          '<button class="ux-close" id="ux-close" type="button">Close</button></div>' +
+      '</div>';
+    document.body.appendChild(pop);
+    var close = function () { pop.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+    document.getElementById("ux-x").addEventListener("click", close);
+    document.getElementById("ux-close").addEventListener("click", close);
+    document.getElementById("ux-policy-link").addEventListener("click", close);
+    document.getElementById("ux-full").addEventListener("click", close);
+    pop.addEventListener("click", function (e) { if (e.target === pop || (e.target.closest && e.target.closest(".ux-glink"))) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop && !pop.hidden) close(); });
+    document.getElementById("ux-prev").addEventListener("click", function () { if (popMonth > 1) showMonth(popMonth - 1); });
+    document.getElementById("ux-next").addEventListener("click", function () { if (popMonth < 12) showMonth(popMonth + 1); });
+    document.getElementById("ux-mute").addEventListener("change", function (e) {
+      try { if (e.target.checked) localStorage.setItem("ux-accel-hide-" + YEAR + "-" + popMonth, "1"); else localStorage.removeItem("ux-accel-hide-" + YEAR + "-" + popMonth); } catch (err) {}
+    });
+  }
+  function openPop() { lastFocus = document.activeElement; pop.hidden = false; pop.scrollTop = 0; document.getElementById("ux-x").focus(); }
+  function showMonth(m) {
+    buildPop();
+    popMonth = m;
+    var accel = monthList(m, "accel"), grants = monthList(m, "grant");
+    var opening = accel.concat(grants).filter(function (p) { return opensIn(p, m); }).length;
+    var rolling = PROGRAMMES.filter(function (p) { return p.rolling && !isGrant(p); });
+    var title = (isPreview && m === currentMonth ? "Coming up in " : (opening ? "Opening in " : "Open in ")) + MONTHS[m - 1] + " " + YEAR;
+    document.getElementById("ux-title").textContent = title;
+    document.getElementById("ux-sub").textContent = accel.length
+      ? "Check which programme fits your startup best, apply on the programme’s website, and claim the policy benefit. " + rolling.length + " more acceleration programmes are open all year."
+      : "No fixed-window acceleration programme is expected this month. These programmes take applications all year.";
+    var html = '<h3 class="ux-group">Acceleration programmes</h3><div class="ux-cards">' + (accel.length ? accel : rolling.slice(0, 6)).map(function (p) { return card(p, m); }).join("") + '</div>';
+    if (grants.length) html += '<h3 class="ux-group ux-group-grant">Grants open this month</h3>' +
+      '<p class="ux-gnote">Separate funding schemes, not acceleration programmes. <a class="ux-glink" href="' + link("#grants") + '">See all grants ›</a></p>' +
+      '<div class="ux-cards">' + grants.map(function (p) { return card(p, m); }).join("") + '</div>';
+    document.getElementById("ux-cards").innerHTML = html;
+    document.getElementById("ux-nav").hidden = false;
+    document.getElementById("ux-mutewrap").hidden = false;
+    document.getElementById("ux-policy").hidden = false;
+    document.getElementById("ux-helpbar").hidden = !regOn();
+    document.getElementById("ux-eyebrow").textContent = "UP Startup Mission · Acceleration programmes " + YEAR;
+    var prev = document.getElementById("ux-prev"), next = document.getElementById("ux-next");
+    prev.disabled = m === 1; next.disabled = m === 12;
+    prev.textContent = m > 1 ? "‹ " + MONTHS[m - 2] : "‹ Previous";
+    next.textContent = m < 12 ? MONTHS[m] + " ›" : "Next ›";
+    try { document.getElementById("ux-mute").checked = localStorage.getItem("ux-accel-hide-" + YEAR + "-" + m) === "1"; } catch (e) { document.getElementById("ux-mute").checked = false; }
+    if (pop.hidden) openPop();
+    if (typeof api.onMonthChange === "function") api.onMonthChange(m);
+  }
+  function showProgramme(id) {
+    buildPop();
+    var p = PROGRAMMES.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    var w = (p.windows || [])[0];
+    popMonth = w ? w[0] : currentMonth;
+    document.getElementById("ux-title").textContent = p.name;
+    document.getElementById("ux-sub").textContent = p.when;
+    document.getElementById("ux-cards").innerHTML = '<div class="ux-cards">' + card(p, w ? w[0] : null) + '</div>';
+    document.getElementById("ux-nav").hidden = true;
+    document.getElementById("ux-mutewrap").hidden = true;
+    document.getElementById("ux-policy").hidden = isGrant(p);
+    document.getElementById("ux-helpbar").hidden = !regOn();
+    document.getElementById("ux-eyebrow").textContent = "UP Startup Mission · " + (isGrant(p) ? "Grants " : "Acceleration programmes ") + YEAR;
+    if (pop.hidden) openPop();
+  }
+  /* ---------- register before you apply ----------
+     Each card's button opens a short form. On submit the programme website opens in a new tab
+     and the details go to data-register-url (or to UPSMAccel.submit, if a page sets one). */
+  var DISTRICTS = ["Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh","Baghpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti","Bhadohi","Bijnor","Budaun","Bulandshahr","Chandauli","Chitrakoot","Deoria","Etah","Etawah","Farrukhabad","Fatehpur","Firozabad","Gautam Buddh Nagar","Ghaziabad","Ghazipur","Gonda","Gorakhpur","Hamirpur","Hapur","Hardoi","Hathras","Jalaun","Jaunpur","Jhansi","Kannauj","Kanpur Dehat","Kanpur Nagar","Kasganj","Kaushambi","Kushinagar","Lakhimpur Kheri","Lalitpur","Lucknow","Maharajganj","Mahoba","Mainpuri","Mathura","Mau","Meerut","Mirzapur","Moradabad","Muzaffarnagar","Pilibhit","Pratapgarh","Prayagraj","Raebareli","Rampur","Saharanpur","Sambhal","Sant Kabir Nagar","Shahjahanpur","Shamli","Shravasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"];
+  var STAGES = ["Idea", "Prototype or MVP", "Early revenue", "Growing and scaling"];
+  var FIELDS = ["startup", "founder", "mobile", "email", "district", "stage", "recognition"];
+  var STORE = "ux-accel-register";
+  var reg = null, regProg = null, regFocus = null;
+  function regOn() { return cfg.register !== "off"; }
+  function opts(list) { return '<option value="">Select</option>' + list.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join(""); }
+  function el(id) { return document.getElementById(id); }
+  function buildReg() {
+    if (reg) return;
+    injectCSS();
+    reg = document.createElement("div");
+    reg.className = "ux-root ux-reg"; reg.hidden = true;
+    reg.setAttribute("role", "dialog"); reg.setAttribute("aria-modal", "true"); reg.setAttribute("aria-labelledby", "ux-rtitle");
+    reg.innerHTML =
+      '<div class="ux-rbox">' +
+        '<div class="ux-head"><div class="ux-headrow"><div><div class="ux-eyebrow">UP Startup Mission · Register to apply</div>' +
+          '<h2 class="ux-title ux-rtitle" id="ux-rtitle"></h2></div>' +
+          '<button class="ux-x" id="ux-rx" type="button" aria-label="Close">×</button></div></div>' +
+        '<form class="ux-rform" id="ux-rform">' +
+          '<p class="ux-rintro" id="ux-rintro"></p><ul class="ux-rben" id="ux-rben"></ul>' +
+          '<label class="ux-f"><span>Startup name</span><input name="startup" required maxlength="120" autocomplete="organization"></label>' +
+          '<div class="ux-r2"><label class="ux-f"><span>Your name</span><input name="founder" required maxlength="80" autocomplete="name"></label>' +
+            '<label class="ux-f"><span>Mobile number</span><input name="mobile" required inputmode="numeric" pattern="[6-9][0-9]{9}" autocomplete="tel-national" title="10-digit mobile number" placeholder="10 digits"></label></div>' +
+          '<label class="ux-f"><span>Email</span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>' +
+          '<div class="ux-r2"><label class="ux-f"><span>District</span><select name="district" required>' + opts(DISTRICTS.concat(["Outside Uttar Pradesh"])) + '</select></label>' +
+            '<label class="ux-f"><span>Stage</span><select name="stage" required>' + opts(STAGES) + '</select></label></div>' +
+          '<label class="ux-f"><span>UP Startup or DPIIT recognition number <span class="ux-opt">(if you have one)</span></span><input name="recognition" maxlength="40"></label>' +
+          '<input class="ux-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+          '<label class="ux-c ux-hl"><input type="checkbox" name="help"><span id="ux-helplabel"></span></label>' +
+          '<label class="ux-c"><input type="checkbox" name="consent" required><span>I agree that UP Startup Mission may keep these details and contact me by WhatsApp, phone or email about this application.</span></label>' +
+          '<label class="ux-c"><input type="checkbox" name="remember" checked><span>Remember my details on this device</span></label>' +
+          '<div class="ux-ract"><button class="ux-ghost" id="ux-rcancel" type="button">Cancel</button>' +
+            '<button class="ux-apply" type="submit">Submit and continue to apply <span aria-hidden="true">↗</span></button></div>' +
+        '</form>' +
+        '<div class="ux-rdone" id="ux-rdone" hidden>' +
+          '<div class="ux-tick" id="ux-dtick">' + CHECK.replace('width="14" height="14"', 'width="24" height="24"') + '</div>' +
+          '<h3 id="ux-dtitle" tabindex="-1"></h3><p id="ux-dmsg"></p>' +
+          '<a class="ux-apply" id="ux-dlink" target="_blank" rel="noopener"></a>' +
+          '<p class="ux-dnote" id="ux-dnote"></p>' +
+          '<button class="ux-ghost" id="ux-dclose" type="button">Back to the calendar</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(reg);
+    var form = el("ux-rform");
+    el("ux-rx").addEventListener("click", closeReg);
+    el("ux-rcancel").addEventListener("click", closeReg);
+    el("ux-dclose").addEventListener("click", closeReg);
+    reg.addEventListener("click", function (e) { if (e.target === reg) closeReg(); });
+    reg.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); closeReg(); } });
+    form.elements.mobile.addEventListener("input", function (e) {
+      var d = e.target.value.replace(/\D/g, "");
+      if (d.length > 10 && d.indexOf("91") === 0) d = d.slice(2);
+      if (d.length > 10 && d.charAt(0) === "0") d = d.slice(1);
+      if (d !== e.target.value) e.target.value = d.slice(0, 10);
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); submitReg(form); });
+  }
+  function openReg(id) {
+    var p = PROGRAMMES.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    buildReg();
+    regProg = p; regFocus = document.activeElement;
+    var g = isGrant(p), form = el("ux-rform");
+    el("ux-rtitle").textContent = "Apply to " + p.name;
+    var f = feeBack(p);
+    el("ux-rintro").textContent = "Register with UPSM before you go to the " + (g ? "grant" : "programme") + " website. It takes a minute and gets you:";
+    el("ux-rben").innerHTML =
+      '<li>' + CHECK + '<span><b>Help to get selected.</b> The UPSM team helps you prepare your ' + (g ? "grant proposal" : "application and pitch") + '.</span></li>' +
+      (f === "yes" ? '<li>' + CHECK + '<span><b>Up to 75% of the fee back</b>, up to ₹3 lakh, under UP Startup Policy 2026 for eligible startups.</span></li>' : "") +
+      (f === "maybe" ? '<li>' + CHECK + '<span><b>Fee back under UP Startup Policy 2026.</b> If this programme charges a fee, eligible startups can claim up to 75%, up to ₹3 lakh.</span></li>' : "");
+    el("ux-helplabel").textContent = "Yes, I want help from the UPSM team to prepare my " + (g ? "grant proposal" : "application");
+    form.reset();
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (err) {}
+    if (saved) FIELDS.forEach(function (f) { if (saved[f] && form.elements[f]) form.elements[f].value = saved[f]; });
+    form.elements.remember.checked = true;
+    form.hidden = false; el("ux-rdone").hidden = true;
+    reg.hidden = false; reg.scrollTop = 0;
+    (saved ? form.querySelector('button[type="submit"]') : form.elements.startup).focus();
+  }
+  function closeReg() {
+    if (!reg || reg.hidden) return;
+    reg.hidden = true;
+    if (regFocus && regFocus.focus) regFocus.focus();
+  }
+  function send(rec) {
+    if (typeof api.submit === "function") return Promise.resolve().then(function () { return api.submit(rec); });
+    if (!cfg.registerUrl) {
+      if (window.console) console.warn("UPSM calendar: data-register-url is not set, so this registration was not saved.");
+      return Promise.resolve();
+    }
+    var body = JSON.stringify(rec);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(cfg.registerUrl, new Blob([body], { type: "text/plain;charset=utf-8" }))) return Promise.resolve(); } catch (err) {}
+    return fetch(cfg.registerUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body });
+  }
+  function submitReg(form) {
+    var p = regProg; if (!p) return;
+    var rec = { programmeId: p.id, programme: p.name, kind: p.kind || "Accelerator", link: p.link, fee: feeBack(p) };
+    FIELDS.forEach(function (f) { rec[f] = String(form.elements[f].value || "").trim(); });
+    rec.help = !!form.elements.help.checked;
+    rec.consent = true; rec.at = new Date().toISOString();
+    rec.page = location.hostname + location.pathname;
+    try {
+      if (form.elements.remember.checked) { var keep = {}; FIELDS.forEach(function (f) { keep[f] = rec[f]; }); localStorage.setItem(STORE, JSON.stringify(keep)); }
+      else localStorage.removeItem(STORE);
+    } catch (err) {}
+    var opened = null;
+    try { opened = window.open(p.link, "_blank"); if (opened) opened.opener = null; } catch (err) {}
+    var g = isGrant(p);
+    form.hidden = true; el("ux-rdone").hidden = false;
+    el("ux-dtick").className = "ux-tick";
+    el("ux-dtitle").textContent = "Saving your details…";
+    el("ux-dmsg").textContent = opened ? "The " + (g ? "grant" : "programme") + " website has opened in a new tab. Apply there before the deadline." : "Now apply on the " + (g ? "grant" : "programme") + " website before the deadline.";
+    el("ux-dlink").innerHTML = (opened ? "Open the " : "Continue to the ") + (g ? "grant" : "programme") + ' website <span aria-hidden="true">↗</span>';
+    el("ux-dlink").href = p.link;
+    var fb = feeBack(p);
+    el("ux-dnote").textContent = (rec.help ? "The UPSM team will get in touch to help you prepare. " : "UPSM may contact you about this application. ") +
+      (fb ? (fb === "yes" ? "To claim the fee back" : "If the programme charges a fee, to claim it back") + ", take prior approval on the StartinUP portal before you enrol." : "");
+    el("ux-dtitle").focus();
+    var done = function (ok) {
+      el("ux-dtitle").textContent = ok ? "You’re registered" : "Your details could not be saved";
+      if (!ok) { el("ux-dtick").className = "ux-tick ux-warn"; el("ux-dmsg").textContent = "You can still apply on the " + (g ? "grant" : "programme") + " website."; }
+      if (typeof api.onRegister === "function") { try { api.onRegister(rec, ok); } catch (err) {} }
+    };
+    if (form.elements.website.value) { done(true); return; } /* bot trap: pretend success, send nothing */
+    send(rec).then(function () { done(true); }, function () { done(false); });
+  }
+  document.addEventListener("click", function (e) {
+    if (!regOn()) return;
+    var b = e.target.closest && e.target.closest("button.ux-apply[data-pid]");
+    if (!b) return;
+    openReg(b.getAttribute("data-pid"));
+  });
+  function autopop() {
+    if (cfg.autopop === "off") return;
+    try { if (localStorage.getItem("ux-accel-hide-" + YEAR + "-" + currentMonth) === "1") return; } catch (e) {}
+    if (cfg.autopop === "session") {
+      try { if (sessionStorage.getItem("ux-accel-shown") === "1") return; sessionStorage.setItem("ux-accel-shown", "1"); } catch (e) {}
+    }
+    showMonth(api.startMonth || currentMonth);
+  }
+
+  api.YEAR = YEAR; api.MONTHS = MONTHS; api.SHORT = SHORT; api.PROGRAMMES = PROGRAMMES; api.POLICY = POLICY;
+  api.openIn = openIn; api.opensIn = opensIn; api.windowFor = windowFor; api.card = card; api.icon = icon; api.esc = esc;
+  api.kindClass = kindClass; api.monthList = monthList; api.isGrant = isGrant; api.inTrack = inTrack; api.currentMonth = currentMonth; api.isPreview = isPreview;
+  api.showMonth = showMonth; api.showProgramme = showProgramme; api.injectCSS = injectCSS; api.startMonth = null;
+  api.feeBack = feeBack; api.regOn = regOn; api.openReg = openReg; api.closeReg = closeReg; api.DISTRICTS = DISTRICTS; api.STAGES = STAGES; api.onRegister = null;
+  window.UPSMAccel = api;
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(autopop, 400); });
+  else setTimeout(autopop, 400);
+})();
+
+</script>
+<script>
+(function () {
+  var A = window.UPSMAccel;
+  if (!A) return;
+  A.injectCSS();
+  var KIND = { "Accelerator": "#1052b9", "Investment": "#6d3fd6", "Incubation": "#0f8f84", "Pre-incubation": "#b67817", "Grant": "#138808" };
+  var HASH = A.SHORT.map(function (s) { return s.toLowerCase(); });
+  var $ = function (id) { return document.getElementById(id); };
+  function parseHash() {
+    var h = (location.hash || "").slice(1).toLowerCase(), grant = h.indexOf("grants") === 0;
+    var i = HASH.indexOf(grant ? h.replace(/^grants-?/, "") : h);
+    return { grant: grant, month: i >= 0 ? i + 1 : null };
+  }
+  var start = parseHash();
+  var selected = start.month || A.currentMonth;
+  var track = start.grant ? "grant" : "accel";
+  A.startMonth = selected;
+  function inT(p) { return A.inTrack(p, track); }
+  function word(n) { return track === "grant" ? (n === 1 ? " grant call" : " grant calls") : (n === 1 ? " programme" : " programmes"); }
+
+  $("ct-accel").textContent = A.PROGRAMMES.filter(function (p) { return !A.isGrant(p); }).length;
+  $("ct-grant").textContent = A.PROGRAMMES.filter(A.isGrant).length;
+  $("tiers").innerHTML = A.POLICY.tiers.map(function (t, i) {
+    return '<div class="tier"><span class="t">Tier ' + (i + 1) + '</span><span class="p">' + t.pct + '<small>of the fee</small></span><span class="c">' + t.cap + ' per programme</span><span class="w">' + t.who + '</span></div>';
+  }).join("");
+  $("preview").textContent = A.isPreview ? "Preview: until 2027 the page opens on January 2027. From January it opens on the current month." : "";
+
+  function renderTabs() {
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+      var on = b.getAttribute("data-t") === track;
+      b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    });
+    var g = track === "grant";
+    $("grants").hidden = !g;
+    $("policy").hidden = g;
+    $("why").hidden = !A.regOn();
+    $("whyPolicy").hidden = g; $("whyStep4").hidden = g;
+    $("whyHead").textContent = g ? "Apply through UPSM and get help from the team" : "Apply through UPSM and get two kinds of support";
+    $("whyHelpK").textContent = g ? "Help to get selected" : "2 · Help to get selected";
+    $("whyHelpP").textContent = g ? "Tick “I want help” when you register. The UPSM team helps you prepare your grant proposal."
+      : "Tick “I want help” when you register. The UPSM team helps you prepare your application and pitch, so you have a better chance of selection.";
+    $("calSub").textContent = g ? "Each dot is a grant call expected that month." : "Each dot is an acceleration programme expected to take applications that month, coloured by type.";
+    $("rSub").textContent = g ? "These grants take applications through the year, in calls run by partner incubators." : "These programmes take applications on a rolling basis.";
+    $("ySub").textContent = g ? "Expected grant calls, January to December 2027. Select a bar to see the grant."
+      : "Expected application windows, January to December 2027. Striped bars are open all year. Select a bar to see the programme.";
+    var kinds = {}; A.PROGRAMMES.filter(inT).forEach(function (p) { kinds[p.kind || "Accelerator"] = 1; });
+    $("key").innerHTML = Object.keys(KIND).filter(function (k) { return kinds[k]; }).map(function (k) { return '<span><i style="background:' + KIND[k] + '"></i>' + k + '</span>'; }).join("");
+  }
+  function renderTiles() {
+    $("mtiles").innerHTML = A.MONTHS.map(function (name, i) {
+      var m = i + 1, list = A.monthList(m, track);
+      var dots = list.map(function (p) { return '<i style="background:' + KIND[p.kind || "Accelerator"] + '" title="' + A.esc(p.name) + '"></i>'; }).join("");
+      return '<button type="button" class="mtile' + (m === A.currentMonth && !A.isPreview ? " now" : "") + '" aria-pressed="' + (m === selected) + '" data-m="' + m + '">' +
+        '<span class="rings"></span><b>' + A.SHORT[i] + '</b><span class="dots">' + dots + '</span><span class="n">' + (list.length ? list.length + word(list.length) : (track === "grant" ? "No call" : "Rolling only")) + '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll(".mtile"), function (b) {
+      b.addEventListener("click", function () { select(+b.getAttribute("data-m")); });
+    });
+  }
+  function renderMonth() {
+    var m = selected, list = A.monthList(m, track), g = track === "grant", mon = A.MONTHS[m - 1];
+    $("mHead").textContent = (g ? "Grant calls in " : "Open in ") + mon + " " + A.YEAR;
+    var opening = list.filter(function (p) { return A.opensIn(p, m); }).length;
+    $("mSub").textContent = list.length
+      ? (g ? "Grant calls expected this month" : "Expected to take applications this month") + (opening ? ", " + opening + " opening now" : "") + ". Check which one fits you, then apply on its website."
+      : (g ? "No grant call is expected this month. Pick another month above to see when the next call opens."
+           : "Nothing with a fixed window opens this month. Use it to prepare your deck and traction numbers; the programmes open all year are below.");
+    $("mCards").innerHTML = list.length ? list.map(function (p) { return A.card(p, m); }).join("")
+      : '<p style="color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px;padding:18px">No ' + (g ? "grant call" : "fixed-window programme") + ' is expected in ' + mon + '.</p>';
+  }
+  function renderStatic() {
+    var r = A.PROGRAMMES.filter(function (p) { return p.rolling && inT(p); }), t = A.PROGRAMMES.filter(function (p) { return p.tba && inT(p); });
+    $("rCards").innerHTML = r.map(function (p) { return A.card(p, null); }).join(""); $("rSec").hidden = !r.length;
+    $("tCards").innerHTML = t.map(function (p) { return A.card(p, null); }).join(""); $("tSec").hidden = !t.length;
+  }
+  function renderTimeline() {
+    var h = '<div class="hd" style="justify-content:flex-start;padding-left:12px">' + (track === "grant" ? "Grant" : "Programme") + '</div>' +
+      A.SHORT.map(function (s, i) { return '<div class="hd' + (i + 1 === selected ? " cur" : "") + '">' + s + '</div>'; }).join("");
+    A.PROGRAMMES.filter(inT).forEach(function (p) {
+      var k = KIND[p.kind || "Accelerator"];
+      h += '<div class="nm"><i style="background:' + k + '"></i>' + A.esc(p.name) + '</div>';
+      if (p.tba) { h += '<div class="tba">Dates not announced</div>'; return; }
+      for (var m = 1; m <= 12; m++) {
+        var bar = "";
+        if (p.rolling) bar = '<button type="button" class="bar roll' + (m === 1 ? " s" : "") + (m === 12 ? " e" : "") + '" style="--k:' + k + '" data-id="' + p.id + '" aria-label="' + A.esc(p.name) + ', open all year"></button>';
+        else {
+          var w = A.windowFor(p, m);
+          if (w) bar = '<button type="button" class="bar' + (m === w[0] ? " s" : "") + (m === w[1] ? " e" : "") + (m === selected ? " cur" : "") + '" style="--k:' + k + '" data-id="' + p.id + '" aria-label="' + A.esc(p.name) + ', expected in ' + A.MONTHS[m - 1] + '"></button>';
+        }
+        h += '<div class="cell' + (m === selected ? " cur" : "") + '">' + bar + '</div>';
+      }
+    });
+    var tl = $("tl");
+    tl.innerHTML = h;
+    Array.prototype.forEach.call(tl.querySelectorAll(".bar"), function (b) {
+      b.addEventListener("click", function () { A.showProgramme(b.getAttribute("data-id")); });
+    });
+  }
+  function setHash() { try { history.replaceState(null, "", "#" + (track === "grant" ? "grants-" : "") + HASH[selected - 1]); } catch (e) {} }
+  function renderAll() { renderTabs(); renderTiles(); renderMonth(); renderStatic(); renderTimeline(); }
+  function select(m) { selected = m; setHash(); renderTiles(); renderMonth(); renderTimeline(); }
+  function setTrack(t) { if (t === track) return; track = t; setHash(); renderAll(); }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.addEventListener("click", function () { setTrack(b.getAttribute("data-t")); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var t = track === "grant" ? "accel" : "grant"; setTrack(t); $("tab-" + t).focus(); e.preventDefault();
+    });
+  });
+  /* Links to the policy section always show the acceleration tab first */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="#policy"]');
+    if (a && track === "grant") { track = "accel"; renderAll(); }
+  }, true);
+  A.onMonthChange = function (m) { if (m !== selected) select(m); };
+  $("openPop").addEventListener("click", function () { A.showMonth(selected); });
+  window.addEventListener("hashchange", function () {
+    var h = (location.hash || "").slice(1).toLowerCase();
+    if (h === "policy" || h === "calendar") { if (h === "policy" && track === "grant") { track = "accel"; renderAll(); } return; }
+    var p = parseHash(), t = p.grant ? "grant" : "accel", m = p.month || selected;
+    if (t !== track || m !== selected) { track = t; selected = m; renderAll(); setHash(); }
+    if (p.grant) $("grants").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  renderAll();
+})();
+</script>
+</body>
+</html>
